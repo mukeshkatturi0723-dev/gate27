@@ -257,13 +257,49 @@ body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--
 
 .mobile-bottom-nav { display: none; }
 @media (max-width: 768px) {
+  .app-shell { overflow-x: hidden; }
   .hide-sm { display: none; }
   .main-nav { display: none; }
-  .main-content { padding: 12px 12px 84px; }
-  .grid-2 { grid-template-columns: 1fr; }
+
+  /* Compact Native Mobile App Header */
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .brand-logo { width: 34px; height: 34px; font-size: 0.85rem; }
+  .brand-title { font-size: 0.95rem; }
+  .brand-sub { display: none; }
+  .countdown-strip { width: 100%; order: 3; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
+  .countdown-pill { white-space: nowrap; font-size: 0.74rem; padding: 3px 10px; }
+  .ai-launch-btn { display: none; } /* Already in mobile bottom nav */
+
+  /* Mobile Content & Cards */
+  .main-content { padding: 10px 10px 88px; }
+  .grid-2, .grid-3, .formula-grid, .timeline-grid { grid-template-columns: 1fr; gap: 12px; }
+  .card { padding: 14px; border-radius: 10px; }
+  .hero-banner { padding: 14px; gap: 10px; }
+  .hero-banner h2 { font-size: 1.1rem; }
+  .mission-item { flex-wrap: wrap; gap: 8px; }
+  .search-input.sm { min-width: 0; width: 100%; }
+  .nat-input { width: 100%; }
+
+  /* Fix Sticky Sidebar Trap in Practice Studio on Mobile */
+  .studio-sidebar { position: static; max-height: 250px; padding: 10px; }
+  .studio-workspace { padding: 14px; }
+  .subtabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .subtab { white-space: nowrap; font-size: 0.8rem; padding: 6px 12px; }
+  .scratch-textarea { min-height: 120px; }
+  .exam-question-pane, .exam-palette-pane { padding: 14px; }
+
+  /* Full-Screen Mobile Chat Sheet for Guruji AI */
+  .ai-drawer {
+    left: 0; right: 0; top: 0; bottom: 58px;
+    width: 100%; max-width: 100%; height: auto; max-height: none;
+    border-radius: 0; border-left: none; border-right: none;
+  }
+
+  /* Native Bottom Navigation Bar */
   .mobile-bottom-nav {
     display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; bottom: 0; left: 0; right: 0;
-    background: var(--bg-elev); border-top: 1px solid var(--border); z-index: 45; padding: 6px 4px;
+    background: var(--bg-elev); border-top: 1px solid var(--border); z-index: 65;
+    padding: 6px 4px max(6px, env(safe-area-inset-bottom));
   }
   .mobile-bottom-nav button {
     background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column;
