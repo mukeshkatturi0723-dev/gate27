@@ -356,6 +356,20 @@ a:hover {
   gap: 8px;
 }
 
+.h-scroll-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-bottom: 4px;
+}
+
+.h-scroll-row > * {
+  flex-shrink: 0;
+}
+
 .stack-sm {
   display: flex;
   flex-direction: column;
@@ -949,9 +963,24 @@ a:hover {
     grid-template-columns: 1fr;
   }
   .v-content {
-    padding: 14px;
+    padding: 12px;
   }
   .v-topbar {
-    padding: 0 12px;
+    padding: 0 10px;
+  }
+  .v-page-title {
+    font-size: 18px;
+  }
+  .card,
+  .v-card {
+    padding: 12px 14px;
+  }
+  .ai-bubble {
+    max-width: 94%;
+    padding: 10px 12px;
+  }
+  .v-ws-btn {
+    padding: 5px 9px;
+    font-size: 12px;
   }
 }

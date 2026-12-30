@@ -1,10 +1,15 @@
 // Vercel Serverless Function for secure Gemini API calls (never exposes API key to frontend)
 export default async function handler(req: any, res: any) {
+  const apiKey = process.env.GEMINI_API_KEY;
+
+  if (req.method === 'GET') {
+    return res.status(200).json({ configured: Boolean(apiKey) });
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return res.status(501).json({
       error: 'AI backend not configured. Set GEMINI_API_KEY in server environment variables.'

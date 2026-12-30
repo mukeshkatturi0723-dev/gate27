@@ -158,8 +158,26 @@ export const AIMentorWorkspace: React.FC<Props> = ({
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [serverConfigured, setServerConfigured] = useState<boolean | null>(null);
   const [apiUnconfiguredBanner, setApiUnconfiguredBanner] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    let active = true;
+    fetch('/api/ai')
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (active && data && typeof data.configured === 'boolean') {
+          setServerConfigured(data.configured);
+        }
+      })
+      .catch(() => {
+        if (active) setServerConfigured(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const modes = workspace === 'gate' ? GATE_MODES : PLACEMENT_MODES;
   const activeConv =
@@ -318,6 +336,8 @@ export const AIMentorWorkspace: React.FC<Props> = ({
   };
 
   const hasLocalKey = Boolean(getEffectiveGeminiKey());
+  const isAiReady = serverConfigured === true || hasLocalKey;
+  const showConfigBanner = (serverConfigured === false && !hasLocalKey) || apiUnconfiguredBanner;
 
   return (
     <div className="stack-md">
@@ -366,7 +386,7 @@ export const AIMentorWorkspace: React.FC<Props> = ({
         </div>
       </div>
 
-      {(!hasLocalKey || apiUnconfiguredBanner) && (
+      {showConfigBanner && !isAiReady && (
         <div
           className="card row-gap"
           style={{

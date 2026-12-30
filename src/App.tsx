@@ -56,7 +56,8 @@ import { PlacementRoadmap } from './components/placement/PlacementRoadmap';
 import { DSALab } from './components/placement/DSALab';
 import { ProjectStudio } from './components/placement/ProjectStudio';
 import { InternshipAndCerts } from './components/placement/InternshipAndCerts';
-import { PlacementPrep } from './components/placement/PlacementPrep';
+import { PlacementRoleStudio } from './components/placement/PlacementRoleStudio';
+import { PlacementOAsAndDefense } from './components/placement/PlacementOAsAndDefense';
 import { AIMentorWorkspace } from './components/ai/AIMentorWorkspace';
 import { SharedModules } from './components/shared/SharedModules';
 import { VirtualCalculator } from './components/VirtualCalculator';
@@ -135,11 +136,11 @@ export function App() {
     { id: 'place-dashboard', label: 'Dashboard', icon: <LayoutDashboard size={15} /> },
     { id: 'place-roadmap', label: 'My Learning Roadmap', icon: <Map size={15} /> },
     { id: 'place-dsa', label: 'DSA & Coding', icon: <Code2 size={15} /> },
-    { id: 'place-aiml', label: 'AI/ML Learning', icon: <Cpu size={15} /> },
+    { id: 'place-aiml', label: 'Role-Wise Studio', icon: <Cpu size={15} /> },
     { id: 'place-projects', label: 'Projects Studio', icon: <FolderGit2 size={15} /> },
     { id: 'place-internships', label: 'Internship Radar', icon: <Briefcase size={15} /> },
     { id: 'place-certifications', label: 'Certifications', icon: <Award size={15} /> },
-    { id: 'place-prep', label: 'Placement Preparation', icon: <GraduationCap size={15} /> },
+    { id: 'place-prep', label: 'Mock OAs & Defense', icon: <GraduationCap size={15} /> },
     { id: 'place-career-ai', label: 'Career AI', icon: <Sparkles size={15} /> },
     { id: 'place-analytics', label: 'Progress Analytics', icon: <BarChart3 size={15} /> }
   ];
@@ -443,11 +444,21 @@ export function App() {
             />
           )}
 
-          {(route === 'place-roadmap' || route === 'place-aiml') && (
+          {route === 'place-roadmap' && (
             <PlacementRoadmap
-              view={route === 'place-aiml' ? 'aiml' : 'roadmap'}
+              view="roadmap"
               placement={placement}
               onUpdatePlacement={setPlacement}
+              onAskCareerAI={handleAskCareerAI}
+            />
+          )}
+
+          {route === 'place-aiml' && (
+            <PlacementRoleStudio
+              placement={placement}
+              gate={gate}
+              onUpdatePlacement={setPlacement}
+              onUpdateGate={setGate}
               onAskCareerAI={handleAskCareerAI}
             />
           )}
@@ -477,10 +488,11 @@ export function App() {
           )}
 
           {route === 'place-prep' && (
-            <PlacementPrep
+            <PlacementOAsAndDefense
               placement={placement}
               onUpdatePlacement={setPlacement}
               onAskCareerAI={handleAskCareerAI}
+              onOpenCalc={() => setCalcOpen(true)}
             />
           )}
 
