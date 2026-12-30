@@ -27,6 +27,20 @@ export const ExamSimulator: React.FC<Props> = ({ mock, tutorMode, onExit, onOpen
   const [revealSol, setRevealSol] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(mock.durationMin * 60);
   const [qTime, setQTime] = useState<Record<number, number>>({});
+  const [scratchMap, setScratchMap] = useState<Record<string, string>>(() => {
+    try {
+      const raw = localStorage.getItem('vinsios_question_scratchpads_v1');
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('vinsios_question_scratchpads_v1', JSON.stringify(scratchMap));
+    } catch {}
+  }, [scratchMap]);
 
   useEffect(() => {
     if (submitted) return;
@@ -215,13 +229,34 @@ export const ExamSimulator: React.FC<Props> = ({ mock, tutorMode, onExit, onOpen
             {mock.questions.map((item, i) => {
               const ans = answers[item.n];
               const has = Array.isArray(ans) ? ans.length > 0 : Boolean(ans);
-              const cls = ['pal-btn', i === idx ? 'current' : '', review[item.n] ? 'review' : has ? 'answered' : ''].join(' ');
+              const cls = ['palette-btn', i === idx ? 'current' : '', review[item.n] ? 'review' : has ? 'answered' : ''].join(' ');
               return (
                 <button key={item.n} type="button" className={cls} onClick={() => { setIdx(i); setRevealSol(false); }}>
                   {item.n}
                 </button>
               );
             })}
+          </div>
+          <div style={{ marginTop: 14 }}>
+            <div className="row-gap" style={{ justifyContent: 'space-between', marginBottom: 6 }}>
+              <strong className="small">Q{q.n} Scratchpad (Auto-saved)</strong>
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost"
+                onClick={() => setScratchMap(prev => ({ ...prev, [`${mock.id}_q_${q.n}`]: '' }))}
+              >
+                Clear
+              </button>
+            </div>
+            <textarea
+              className="scratch-box"
+              style={{ minHeight: 130 }}
+              value={scratchMap[`${mock.id}_q_${q.n}`] || ''}
+              onChange={e =>
+                setScratchMap(prev => ({ ...prev, [`${mock.id}_q_${q.n}`]: e.target.value }))
+              }
+              placeholder={`Rough work for Q${q.n}...`}
+            />
           </div>
         </aside>
       </div>

@@ -1,6 +1,17 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Lightbulb, Eye, Compass, CheckCircle2, XCircle, Sparkles } from 'lucide-react';
 import { PracticeProblem } from '../types';
+
+const SCRATCHPAD_STORAGE_KEY = 'vinsios_question_scratchpads_v1';
+
+function loadScratchpads(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(SCRATCHPAD_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
 
 interface Props {
   problems: PracticeProblem[];
@@ -18,10 +29,30 @@ export const PracticeArena: React.FC<Props> = ({ problems, topicTitle, solvedIds
   const [showApproach, setShowApproach] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
   const [checked, setChecked] = useState<{ ok: boolean; msg: string } | null>(null);
-  const [scratch, setScratch] = useState('');
+  const [scratchMap, setScratchMap] = useState<Record<string, string>>(() => loadScratchpads());
+
+  useEffect(() => {
+    setIdx(0);
+    setUserAns('');
+    setHintsShown(0);
+    setShowApproach(false);
+    setShowAnswer(false);
+    setChecked(null);
+  }, [problems]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SCRATCHPAD_STORAGE_KEY, JSON.stringify(scratchMap));
+    } catch {}
+  }, [scratchMap]);
 
   const p = problems[idx] || problems[0];
   if (!p) return <p className="muted">No practice problems yet for this topic.</p>;
+
+  const currentScratch = scratchMap[p.id] || '';
+  const updateCurrentScratch = (val: string) => {
+    setScratchMap(prev => ({ ...prev, [p.id]: val }));
+  };
 
   const selectProblem = (newIdx: number) => {
     setIdx(newIdx);
@@ -182,17 +213,22 @@ export const PracticeArena: React.FC<Props> = ({ problems, topicTitle, solvedIds
         </div>
       </div>
 
-      {/* Interactive Scratchpad */}
+      {/* Interactive Per-Question Scratchpad */}
       <div className="arena-scratch">
         <div className="row-gap" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
-          <strong>📝 Rough Scratchpad / Trace Table</strong>
-          <button type="button" className="btn btn-sm btn-ghost" onClick={() => setScratch('')}>Clear</button>
+          <div>
+            <strong>Rough Scratchpad</strong>
+            <div className="small muted">{p.title} • Auto-saved</div>
+          </div>
+          <button type="button" className="btn btn-sm btn-ghost" onClick={() => updateCurrentScratch('')}>
+            Clear
+          </button>
         </div>
         <textarea
-          className="scratch-textarea"
-          value={scratch}
-          onChange={e => setScratch(e.target.value)}
-          placeholder="Trace variables, draw Bayes numbers, or write SQL steps here..."
+          className="scratch-box"
+          value={currentScratch}
+          onChange={e => updateCurrentScratch(e.target.value)}
+          placeholder={`Write your approach, trace table, or rough math for "${p.title}"... (auto-saved)`}
         />
       </div>
     </div>
