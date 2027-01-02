@@ -1,9 +1,20 @@
 import React, { useState } from 'react';
-import { Bookmark, CheckCircle2, ExternalLink, Search } from 'lucide-react';
-import { ALL_INDIA_RESOURCES } from '../../data/resources';
+import { Bookmark, CheckCircle2, ExternalLink, Plus, Search, Trash2 } from 'lucide-react';
+import { ALL_INDIA_RESOURCES, ExternalResource, ResourceSubject } from '../../data/resources';
 import { FORMULAS } from '../../data/formulas';
 import { GATE_SYLLABUS_CATALOG } from '../../data/syllabusCatalog';
 import { GateProgressState } from '../../types';
+
+const CUSTOM_RES_KEY = 'vinsios_custom_resources_v1';
+
+function loadCustomResources(): ExternalResource[] {
+  try {
+    const raw = localStorage.getItem(CUSTOM_RES_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
 
 interface Props {
   gate: GateProgressState;
@@ -14,23 +25,67 @@ interface Props {
 export const GateResources: React.FC<Props> = ({ gate, onUpdateGate, onJumpToTopic }) => {
   const [tab, setTab] = useState<'library' | 'formulas' | 'syllabus'>('library');
   const [paperFilter, setPaperFilter] = useState<'ALL' | 'DA' | 'CS' | 'BOTH'>('ALL');
+  const [subjectFilter, setSubjectFilter] = useState<string>('ALL');
   const [typeFilter, setTypeFilter] = useState<string>('ALL');
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false);
   const [search, setSearch] = useState('');
 
-  const filteredResources = ALL_INDIA_RESOURCES.filter(r => {
+  const [customResources, setCustomResources] = useState<ExternalResource[]>(() => loadCustomResources());
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newTitle, setNewTitle] = useState('');
+  const [newProvider, setNewProvider] = useState('');
+  const [newUrl, setNewUrl] = useState('');
+  const [newSubject, setNewSubject] = useState<ResourceSubject>('Databases');
+  const [newPaper, setNewPaper] = useState<'DA' | 'CS' | 'BOTH'>('DA');
+  const [newType, setNewType] = useState<ExternalResource['type']>('Notes & Quizzes');
+  const [newWhy, setNewWhy] = useState('');
+
+  const allResources = [...customResources, ...ALL_INDIA_RESOURCES];
+
+  const filteredResources = allResources.filter(r => {
     if (paperFilter !== 'ALL' && r.paper !== paperFilter) return false;
+    if (subjectFilter !== 'ALL' && r.subject !== subjectFilter) return false;
     if (typeFilter !== 'ALL' && r.type !== typeFilter) return false;
     if (bookmarkedOnly && !gate.bookmarkedResources[r.url]) return false;
     if (
       search &&
       !r.title.toLowerCase().includes(search.toLowerCase()) &&
-      !r.provider.toLowerCase().includes(search.toLowerCase())
+      !r.provider.toLowerCase().includes(search.toLowerCase()) &&
+      !r.subject.toLowerCase().includes(search.toLowerCase())
     ) {
       return false;
     }
     return true;
   });
+
+  const handleAddCustomResource = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTitle.trim() || !newUrl.trim()) return;
+    const url = newUrl.trim().startsWith('http') ? newUrl.trim() : `https://${newUrl.trim()}`;
+    const item: ExternalResource = {
+      title: newTitle.trim(),
+      provider: newProvider.trim() || 'Personal Link',
+      paper: newPaper,
+      type: newType,
+      subject: newSubject,
+      url,
+      whyUse: newWhy.trim() || 'Custom study resource added by Mukesh.'
+    };
+    const next = [item, ...customResources];
+    setCustomResources(next);
+    localStorage.setItem(CUSTOM_RES_KEY, JSON.stringify(next));
+    setNewTitle('');
+    setNewProvider('');
+    setNewUrl('');
+    setNewWhy('');
+    setShowAddForm(false);
+  };
+
+  const removeCustomResource = (url: string) => {
+    const next = customResources.filter(r => r.url !== url);
+    setCustomResources(next);
+    localStorage.setItem(CUSTOM_RES_KEY, JSON.stringify(next));
+  };
 
   const filteredFormulas = FORMULAS.filter(f => {
     if (!search) return true;
@@ -123,6 +178,21 @@ export const GateResources: React.FC<Props> = ({ gate, onUpdateGate, onJumpToTop
             <select
               className="v-select"
               style={{ width: 'auto' }}
+              value={subjectFilter}
+              onChange={e => setSubjectFilter(e.target.value)}
+            >
+              <option value="ALL">All Subjects</option>
+              <option value="General & PYQs">General &amp; PYQs</option>
+              <option value="Databases">Databases</option>
+              <option value="Python & DSA">Python &amp; DSA</option>
+              <option value="Probability & Stats">Probability &amp; Stats</option>
+              <option value="Linear Algebra & Calculus">Linear Algebra &amp; Calculus</option>
+              <option value="ML & AI">ML &amp; AI</option>
+              <option value="CS Core">CS Core</option>
+            </select>
+            <select
+              className="v-select"
+              style={{ width: 'auto' }}
               value={typeFilter}
               onChange={e => setTypeFilter(e.target.value)}
             >
@@ -139,22 +209,89 @@ export const GateResources: React.FC<Props> = ({ gate, onUpdateGate, onJumpToTop
             >
               <Bookmark size={12} /> Bookmarked
             </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setShowAddForm(s => !s)}
+            >
+              <Plus size={13} /> Add Resource
+            </button>
           </div>
         )}
       </div>
+
+      {tab === 'library' && showAddForm && (
+        <form className="card stack-sm" onSubmit={handleAddCustomResource}>
+          <h3 style={{ margin: 0, fontSize: 15 }}>Add &amp; Arrange Your Own Resource</h3>
+          <div className="grid-2">
+            <input
+              className="v-input"
+              placeholder="Resource Title (e.g. GateSmashers DBMS Playlist)"
+              value={newTitle}
+              onChange={e => setNewTitle(e.target.value)}
+              required
+            />
+            <input
+              className="v-input"
+              placeholder="URL (https://...)"
+              value={newUrl}
+              onChange={e => setNewUrl(e.target.value)}
+              required
+            />
+            <input
+              className="v-input"
+              placeholder="Provider / Channel (e.g. YouTube / NPTEL)"
+              value={newProvider}
+              onChange={e => setNewProvider(e.target.value)}
+            />
+            <select className="v-select" value={newSubject} onChange={e => setNewSubject(e.target.value as ResourceSubject)}>
+              <option value="Databases">Databases</option>
+              <option value="Python & DSA">Python &amp; DSA</option>
+              <option value="Probability & Stats">Probability &amp; Stats</option>
+              <option value="Linear Algebra & Calculus">Linear Algebra &amp; Calculus</option>
+              <option value="ML & AI">ML &amp; AI</option>
+              <option value="CS Core">CS Core</option>
+              <option value="General & PYQs">General &amp; PYQs</option>
+            </select>
+            <select className="v-select" value={newPaper} onChange={e => setNewPaper(e.target.value as 'DA' | 'CS' | 'BOTH')}>
+              <option value="DA">GATE DA</option>
+              <option value="CS">GATE CS</option>
+              <option value="BOTH">Common (CS &amp; DA)</option>
+            </select>
+            <select className="v-select" value={newType} onChange={e => setNewType(e.target.value as ExternalResource['type'])}>
+              <option value="Video Lectures">Video Lectures</option>
+              <option value="Notes & Quizzes">Notes &amp; Quizzes</option>
+              <option value="PYQ Archive">PYQ Archive</option>
+              <option value="Official">Official</option>
+            </select>
+          </div>
+          <input
+            className="v-input"
+            placeholder="Short note on why/when to use this resource..."
+            value={newWhy}
+            onChange={e => setNewWhy(e.target.value)}
+          />
+          <div className="row-gap">
+            <button type="submit" className="btn btn-sm">Save Resource</button>
+            <button type="button" className="btn btn-sm btn-secondary" onClick={() => setShowAddForm(false)}>Cancel</button>
+          </div>
+        </form>
+      )}
 
       {tab === 'library' && (
         <div className="grid-2">
           {filteredResources.map(r => {
             const bookmarked = Boolean(gate.bookmarkedResources[r.url]);
             const completed = Boolean(gate.completedResources[r.url]);
+            const isCustom = customResources.some(c => c.url === r.url);
             return (
               <div key={r.url} className="card stack-sm">
-                <div className="row-gap" style={{ justifyContent: 'space-between' }}>
-                  <div className="row-gap">
+                <div className="row-gap" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+                  <div className="row-gap" style={{ flexWrap: 'wrap' }}>
                     <span className="badge badge-da">{r.paper}</span>
+                    <span className="tag tag-blue">{r.subject}</span>
                     <span className="tag">{r.type}</span>
-                    <span className="tag tag-ok">Free</span>
+                    {isCustom && <span className="tag tag-easy">Custom</span>}
                   </div>
                   <div className="row-gap">
                     <button
@@ -173,6 +310,16 @@ export const GateResources: React.FC<Props> = ({ gate, onUpdateGate, onJumpToTop
                     >
                       <CheckCircle2 size={13} />
                     </button>
+                    {isCustom && (
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-ghost"
+                        onClick={() => removeCustomResource(r.url)}
+                        title="Remove Custom Resource"
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    )}
                   </div>
                 </div>
                 <h3 style={{ margin: 0, fontSize: 15 }}>{r.title}</h3>

@@ -1,8 +1,20 @@
-import { GATE_EXT_KEY, LEGACY_GATE_KEY, PLACEMENT_KEY, loadGateState, loadPlacementState, saveGateState, savePlacementState } from './vinsiosStore';
-import { GateProgressState, PlacementState } from '../types';
+import {
+  GATE_EXT_KEY,
+  LEGACY_GATE_KEY,
+  PLACEMENT_KEY,
+  loadGateState,
+  loadPlacementState,
+  loadSharedState,
+  saveGateState,
+  savePlacementState,
+  saveSharedState
+} from './vinsiosStore';
+import { GateProgressState, PlacementState, SharedState } from '../types';
 
 export const PIN_AUTH_KEY = 'vinsios_pin_auth_v1';
 export const PIN_SESSION_KEY = 'vinsios_pin_unlocked_v1';
+export const PIN_UNLOCK_AT_KEY = 'vinsios_pin_unlocked_at_v1';
+export const PIN_GRACE_MS = 10 * 60 * 1000; // 10 minutes
 
 export interface StoredPinAuth {
   salt: string;
@@ -16,6 +28,7 @@ interface SyncPayload {
   h: string;
   gate?: GateProgressState;
   placement?: PlacementState;
+  shared?: SharedState;
 }
 
 // Pure JS fallback hash so it works on http://192.168.x.x mobile LAN as well as https://
@@ -69,9 +82,30 @@ export function loadStoredPinAuth(): StoredPinAuth | null {
 
 export function isSessionUnlocked(): boolean {
   try {
-    return sessionStorage.getItem(PIN_SESSION_KEY) === '1';
+    if (sessionStorage.getItem(PIN_SESSION_KEY) === '1') {
+      return true;
+    }
+    const rawTs = localStorage.getItem(PIN_UNLOCK_AT_KEY);
+    if (!rawTs) return false;
+    const ts = Number(rawTs);
+    if (!Number.isFinite(ts)) return false;
+    if (Date.now() - ts < PIN_GRACE_MS) {
+      sessionStorage.setItem(PIN_SESSION_KEY, '1');
+      return true;
+    }
+    return false;
   } catch {
     return false;
+  }
+}
+
+export function touchPinSession(): void {
+  try {
+    if (sessionStorage.getItem(PIN_SESSION_KEY) === '1') {
+      localStorage.setItem(PIN_UNLOCK_AT_KEY, String(Date.now()));
+    }
+  } catch {
+    // Ignore
   }
 }
 
@@ -79,8 +113,10 @@ export function setSessionUnlocked(unlocked: boolean): void {
   try {
     if (unlocked) {
       sessionStorage.setItem(PIN_SESSION_KEY, '1');
+      localStorage.setItem(PIN_UNLOCK_AT_KEY, String(Date.now()));
     } else {
       sessionStorage.removeItem(PIN_SESSION_KEY);
+      localStorage.removeItem(PIN_UNLOCK_AT_KEY);
     }
   } catch {
     // Ignore
@@ -116,6 +152,7 @@ export function buildSyncKeyFromCurrentState(auth: StoredPinAuth, includeProgres
   if (includeProgress) {
     payload.gate = loadGateState();
     payload.placement = loadPlacementState();
+    payload.shared = loadSharedState();
   }
   return `GATE27-${encodeUtf8Base64(JSON.stringify(payload))}`;
 }
@@ -176,6 +213,10 @@ export async function importSyncKeyWithPin(
     }
     if (payload.placement) {
       savePlacementState(payload.placement);
+      restoredProgress = true;
+    }
+    if (payload.shared) {
+      saveSharedState(payload.shared);
       restoredProgress = true;
     }
     setSessionUnlocked(true);

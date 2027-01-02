@@ -63,7 +63,7 @@ import { AIMentorWorkspace } from './components/ai/AIMentorWorkspace';
 import { SharedModules } from './components/shared/SharedModules';
 import { VirtualCalculator } from './components/VirtualCalculator';
 import { PinLockScreen } from './components/PinLockScreen';
-import { isSessionUnlocked, setSessionUnlocked } from './store/pinAuth';
+import { isSessionUnlocked, setSessionUnlocked, touchPinSession } from './store/pinAuth';
 
 interface NavEntry {
   id: ActiveRoute;
@@ -149,19 +149,76 @@ export function App() {
     { id: 'place-analytics', label: 'Progress Analytics', icon: <BarChart3 size={15} /> }
   ];
 
-  const handleSwitchWorkspace = (ws: WorkspaceId, targetRoute?: ActiveRoute) => {
-    setWorkspace(ws);
-    if (targetRoute) {
-      setRoute(targetRoute);
-    } else {
-      setRoute(ws === 'gate' ? 'gate-dashboard' : 'place-dashboard');
+  useEffect(() => {
+    if (!unlocked) return;
+    touchPinSession();
+    const id = setInterval(() => touchPinSession(), 60000);
+    return () => clearInterval(id);
+  }, [unlocked]);
+
+  useEffect(() => {
+    if (!unlocked) return;
+    const baseState = { vinsios: true, ws: workspace, route, topicId: selectedTopicId };
+    if (!window.history.state?.vinsios) {
+      window.history.replaceState(baseState, '', `#${route}`);
+      window.history.pushState(baseState, '', `#${route}`);
     }
+    const onPopState = (e: PopStateEvent) => {
+      if (mobileNavOpen) {
+        setMobileNavOpen(false);
+        window.history.pushState({ vinsios: true, ws: workspace, route, topicId: selectedTopicId }, '', `#${route}`);
+        return;
+      }
+      if (calcOpen) {
+        setCalcOpen(false);
+        window.history.pushState({ vinsios: true, ws: workspace, route, topicId: selectedTopicId }, '', `#${route}`);
+        return;
+      }
+      if (activeMock) {
+        setActiveMock(null);
+        window.history.pushState({ vinsios: true, ws: workspace, route, topicId: selectedTopicId }, '', `#${route}`);
+        return;
+      }
+      const st = e.state;
+      if (st?.vinsios && st.route) {
+        setWorkspace(st.ws || 'gate');
+        setRoute(st.route);
+        if (st.topicId) setSelectedTopicId(st.topicId);
+      } else {
+        const fallbackRoute: ActiveRoute = workspace === 'gate' ? 'gate-dashboard' : 'place-dashboard';
+        setRoute(fallbackRoute);
+        window.history.pushState({ vinsios: true, ws: workspace, route: fallbackRoute, topicId: selectedTopicId }, '', `#${fallbackRoute}`);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [unlocked, workspace, route, selectedTopicId, mobileNavOpen, calcOpen, activeMock]);
+
+  const pushNavHistory = (ws: WorkspaceId, nextRoute: ActiveRoute, topicId?: string) => {
+    touchPinSession();
+    try {
+      window.history.pushState(
+        { vinsios: true, ws, route: nextRoute, topicId: topicId || selectedTopicId },
+        '',
+        `#${nextRoute}`
+      );
+    } catch {
+      // Ignore history errors
+    }
+  };
+
+  const handleSwitchWorkspace = (ws: WorkspaceId, targetRoute?: ActiveRoute) => {
+    const nextRoute = targetRoute || (ws === 'gate' ? 'gate-dashboard' : 'place-dashboard');
+    setWorkspace(ws);
+    setRoute(nextRoute);
     setMobileNavOpen(false);
+    pushNavHistory(ws, nextRoute);
   };
 
   const handleNavigate = (r: ActiveRoute) => {
     setRoute(r);
     setMobileNavOpen(false);
+    pushNavHistory(workspace, r);
   };
 
   const handleJumpToTopic = (topicId: string, subtab: 'practice' | 'theory' | 'visual' | 'tricks' = 'practice') => {
@@ -169,6 +226,7 @@ export function App() {
     setTopicSubtab(subtab);
     setWorkspace('gate');
     setRoute('gate-practice');
+    pushNavHistory('gate', 'gate-practice', topicId);
   };
 
   const handleStartMock = (mockId: string) => {
@@ -176,6 +234,7 @@ export function App() {
     setActiveMock(found);
     setWorkspace('gate');
     setRoute('gate-mocks');
+    pushNavHistory('gate', 'gate-mocks');
   };
 
   const handleAskGuruji = (prompt: string) => {
@@ -218,6 +277,7 @@ export function App() {
           if (restored) {
             setGate(loadGateState());
             setPlacement(loadPlacementState());
+            setShared(loadSharedState());
           }
           setUnlocked(true);
         }}
