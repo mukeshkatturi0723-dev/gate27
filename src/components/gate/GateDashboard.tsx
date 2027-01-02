@@ -1,7 +1,7 @@
 import React from 'react';
 import { Calendar, CheckCircle2, ChevronLeft, ChevronRight, Flame, RotateCcw, Target, Play, Sparkles } from 'lucide-react';
 import { TOPICS } from '../../data/topics';
-import { DAILY_STUDY_PLAN, MARKS_PLAN, getDayPlanByNumber } from '../../data/roadmap';
+import { DAILY_STUDY_PLAN, MARKS_PLAN, getDayPlanByISO, getDayPlanByNumber } from '../../data/roadmap';
 import { GateProgressState, ActiveRoute } from '../../types';
 import { getExamCountdowns, getTodayISO } from '../../store/vinsiosStore';
 import { StudyCalendar } from '../StudyCalendar';
@@ -69,7 +69,8 @@ export const GateDashboard: React.FC<Props> = ({
   const diagTotal = MARKS_PLAN.reduce((sum, r) => sum + (Number(gate.diagScores[r.id]) || 0), 0);
   const stillNeededTotal = MARKS_PLAN.reduce((sum, r) => sum + Math.max(0, r.aim - (Number(gate.diagScores[r.id]) || 0)), 0);
 
-  const currentPlanDay = Math.max(1, Math.min(DAILY_STUDY_PLAN.length, gate.currentPlanDay || 1));
+  const todayPlan = getDayPlanByISO(todayISO);
+  const currentPlanDay = Math.max(1, Math.min(DAILY_STUDY_PLAN.length, gate.currentPlanDay || todayPlan.dayNumber));
   const activeDayPlan = getDayPlanByNumber(currentPlanDay);
   const completedDaysMap = gate.completedPlanDays || {};
   const isCurrentDayDone = Boolean(completedDaysMap[currentPlanDay]);
@@ -85,7 +86,7 @@ export const GateDashboard: React.FC<Props> = ({
 
   const setPlanDay = (dayNum: number) => {
     const clamped = Math.max(1, Math.min(DAILY_STUDY_PLAN.length, dayNum));
-    onUpdateGate(prev => ({ ...prev, currentPlanDay: clamped }));
+    onUpdateGate(prev => ({ ...prev, currentPlanDay: clamped, lastPlanSyncDate: todayISO }));
   };
 
   const completeDayAndAdvance = () => {
@@ -170,6 +171,7 @@ export const GateDashboard: React.FC<Props> = ({
               <span className="badge badge-da">Day {activeDayPlan.dayNumber} / {DAILY_STUDY_PLAN.length}</span>
               <span className="tag tag-must">{activeDayPlan.weekLabel}</span>
               <span className="tag tag-blue">{activeDayPlan.primarySubject}</span>
+              {activeDayPlan.iso === todayISO && <span className="tag tag-easy">Today</span>}
               {isCurrentDayDone && <span className="tag tag-ok">✓ Day Completed</span>}
             </div>
             <h3 style={{ margin: 0, fontSize: 15 }}>
@@ -180,6 +182,16 @@ export const GateDashboard: React.FC<Props> = ({
             </p>
           </div>
           <div className="row-gap" style={{ flexWrap: 'wrap' }}>
+            {currentPlanDay !== todayPlan.dayNumber && (
+              <button
+                type="button"
+                className="btn btn-sm btn-secondary"
+                onClick={() => setPlanDay(todayPlan.dayNumber)}
+                title="Jump to Today's Date Plan"
+              >
+                Today (D{todayPlan.dayNumber})
+              </button>
+            )}
             <button
               type="button"
               className="btn btn-sm btn-secondary"

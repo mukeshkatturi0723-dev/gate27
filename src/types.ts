@@ -153,6 +153,7 @@ export interface GateProgressState {
   targetMarksDA: number;
   targetMarksCS: number;
   currentPlanDay?: number;
+  lastPlanSyncDate?: string;
   completedPlanDays?: Record<number, boolean>;
 }
 

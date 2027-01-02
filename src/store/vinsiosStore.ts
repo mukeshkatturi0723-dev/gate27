@@ -5,6 +5,7 @@ import {
   SharedSettingsState,
   AIConversation
 } from '../types';
+import { getDayPlanByISO } from '../data/roadmap';
 
 export const LEGACY_GATE_KEY = 'gate2027_mukesh_react_v3';
 export const GATE_EXT_KEY = 'vinsios_gate_ext_v1';
@@ -149,18 +150,26 @@ export const DEFAULT_SHARED_STATE: SharedState = {
 };
 
 export function loadGateState(): GateProgressState {
+  const todayISO = getTodayISO();
+  const todayPlanDay = getDayPlanByISO(todayISO).dayNumber;
   try {
     const legacyRaw = localStorage.getItem(LEGACY_GATE_KEY);
     const extRaw = localStorage.getItem(GATE_EXT_KEY);
     const legacy = legacyRaw ? JSON.parse(legacyRaw) : {};
     const ext = extRaw ? JSON.parse(extRaw) : {};
+    const syncedToday = ext.lastPlanSyncDate === todayISO;
+    const resolvedDay = syncedToday && typeof ext.currentPlanDay === 'number'
+      ? ext.currentPlanDay
+      : Math.max(typeof ext.currentPlanDay === 'number' ? ext.currentPlanDay : 1, todayPlanDay);
     return {
       ...DEFAULT_GATE_STATE,
       ...legacy,
-      ...ext
+      ...ext,
+      currentPlanDay: resolvedDay,
+      lastPlanSyncDate: todayISO
     };
   } catch {
-    return { ...DEFAULT_GATE_STATE };
+    return { ...DEFAULT_GATE_STATE, currentPlanDay: todayPlanDay, lastPlanSyncDate: todayISO };
   }
 }
 
@@ -188,7 +197,10 @@ export function saveGateState(state: GateProgressState): void {
       recentResources: state.recentResources,
       resourceNotes: state.resourceNotes,
       targetMarksDA: state.targetMarksDA,
-      targetMarksCS: state.targetMarksCS
+      targetMarksCS: state.targetMarksCS,
+      currentPlanDay: state.currentPlanDay,
+      lastPlanSyncDate: state.lastPlanSyncDate || getTodayISO(),
+      completedPlanDays: state.completedPlanDays || {}
     }));
   } catch {
     // ignore storage quota errors
