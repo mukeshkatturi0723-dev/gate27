@@ -1,12 +1,12 @@
 export const MARKS_PLAN = [
-  { id: 'aptitude', area: 'General Aptitude', available: 15, aim: 11, topicId: 'ga-quant' },
-  { id: 'prob', area: 'Probability & Statistics', available: 21, aim: 10, topicId: 'prob-bayes' },
-  { id: 'db', area: 'Databases & Warehousing', available: 18, aim: 12, topicId: 'db-sql' },
-  { id: 'pdsa', area: 'Python, DSA & Algorithms', available: 14, aim: 9, topicId: 'py-core' },
-  { id: 'ml', area: 'Machine Learning', available: 13, aim: 5, topicId: 'ml-supervised' },
-  { id: 'ai', area: 'Artificial Intelligence', available: 8, aim: 5, topicId: 'ai-search' },
-  { id: 'la', area: 'Linear Algebra', available: 8, aim: 4, topicId: 'la-matrices' },
-  { id: 'calc', area: 'Calculus & Optimization', available: 3, aim: 1, topicId: 'calc-limits' }
+  { id: 'prob', area: 'Probability & Statistics (3-yr avg: 18.3M)', available: 21, aim: 12, topicId: 'prob-bayes' },
+  { id: 'pdsa', area: 'Python, DSA & Algorithms (3-yr avg: 16.0M)', available: 16, aim: 11, topicId: 'py-core' },
+  { id: 'aptitude', area: 'General Aptitude (3-yr avg: 15.0M)', available: 15, aim: 12, topicId: 'ga-quant' },
+  { id: 'ml', area: 'Machine Learning (3-yr avg: 13.7M)', available: 14, aim: 7, topicId: 'ml-supervised' },
+  { id: 'db', area: 'Databases & Warehousing (3-yr avg: 12.0M)', available: 18, aim: 11, topicId: 'db-sql' },
+  { id: 'la', area: 'Linear Algebra (3-yr avg: 10.0M)', available: 10, aim: 6, topicId: 'la-matrices' },
+  { id: 'ai', area: 'Artificial Intelligence (3-yr avg: 8.0M)', available: 8, aim: 5, topicId: 'ai-search' },
+  { id: 'calc', area: 'Calculus & Optimization (3-yr avg: 7.0M)', available: 8, aim: 4, topicId: 'calc-limits' }
 ];
 
 export const DAILY_MISSION = [

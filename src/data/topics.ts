@@ -120,6 +120,25 @@ const BASE_TOPICS: TopicLesson[] = [
           '4. Total = 1.'
         ],
         solution: 'Only Employee 2 earns strictly more than their department average (70 > 60).'
+      },
+      {
+        id: 'db-p4-pyq',
+        title: '[GATE DA 2024 Q.31] Kabaddi Raider & Team SQL',
+        difficulty: 'Easy',
+        type: 'NAT',
+        marks: 1,
+        q: 'Raider(ID, Name, Raids, RaidPoints) has (1,Arjun,200,250), (2,Ankush,190,219), (3,Sunil,150,200), (4,Reza,150,190), (5,Pratham,175,220), (6,Gopal,193,215). Team(City, ID, BidPoints) has (Jaipur,2,200), (Patna,3,195), (Hyderabad,5,175), (Jaipur,1,250), (Patna,4,200), (Jaipur,6,200). How many rows does SELECT * FROM Raider, Team WHERE Raider.ID=Team.ID AND City="Jaipur" AND RaidPoints > 200; return?',
+        ans: '3',
+        hints: [
+          'Hint 1: First filter Team rows with City="Jaipur" (IDs 2, 1, 6).',
+          'Hint 2: Check RaidPoints > 200 for IDs 1 (250), 2 (219), and 6 (215).'
+        ],
+        approach: [
+          '1. Jaipur rows in Team: ID 2, ID 1, ID 6.',
+          '2. Raider RaidPoints: ID 1 = 250 (>200), ID 2 = 219 (>200), ID 6 = 215 (>200).',
+          '3. All 3 match! Result = 3 rows.'
+        ],
+        solution: '3 rows (Official GATE DA 2024 Q.31).'
       }
     ]
   },
@@ -364,6 +383,28 @@ const BASE_TOPICS: TopicLesson[] = [
           '4. Sum = 13 + 13 = 26.'
         ],
         solution: '26 (Classic Python closure trap!).'
+      },
+      {
+        id: 'py-p4-pyq',
+        title: '[GATE DA 2026 Q.39] Recursive Stack Activations',
+        difficulty: 'Medium',
+        type: 'MCQ',
+        marks: 2,
+        q: 'def mystery(n):\n  if n <= 0: return 1\n  else: return mystery(n-1) + mystery(n-2)\nTotal number of function calls (stack activations), including the initial call, to compute mystery(4)?',
+        opts: ['5', '9', '15', '17'],
+        ans: 'C',
+        hints: [
+          'Hint 1: Draw the recursion tree for mystery(4): mystery(3) + mystery(2).',
+          'Hint 2: Remember base case is n <= 0 (so mystery(0) and mystery(-1) both return 1 without recursing).'
+        ],
+        approach: [
+          '1. C(n) = 1 + C(n-1) + C(n-2) with C(0)=1, C(-1)=1.',
+          '2. C(1) = 1 + C(0) + C(-1) = 3.',
+          '3. C(2) = 1 + C(1) + C(0) = 5.',
+          '4. C(3) = 1 + C(2) + C(1) = 9.',
+          '5. C(4) = 1 + C(3) + C(2) = 15.'
+        ],
+        solution: '15 calls (Option C — Official GATE DA 2026 Q.39).'
       }
     ]
   },
@@ -434,6 +475,24 @@ const BASE_TOPICS: TopicLesson[] = [
           '2. P(at least one fails) = 1 - 0.54 = 0.46.'
         ],
         solution: '0.46.'
+      },
+      {
+        id: 'pb-p3-pyq',
+        title: '[GATE DA 2026 Q.57] Disease Test Bayes',
+        difficulty: 'Medium',
+        type: 'NAT',
+        marks: 2,
+        q: 'Disease D occurs in 30% of the population. If a person has D, test is positive 80% of the time; if not, test is positive 10% of the time. If a person tests positive, P(has D | positive) to 2 decimal places?',
+        ans: '0.77',
+        hints: [
+          'Hint 1: Imagine 1000 people: 300 have D, 700 do not.',
+          'Hint 2: True positives = 0.80×300 = 240; False positives = 0.10×700 = 70.'
+        ],
+        approach: [
+          '1. Total positives = 240 + 70 = 310.',
+          '2. P(D | +) = 240 / 310 = 24/31 ≈ 0.774 → 0.77.'
+        ],
+        solution: '0.77 (Official GATE DA 2026 Q.57).'
       }
     ]
   },
@@ -666,6 +725,24 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: Write A = I + J where J is the 3×3 all-ones matrix.'],
         approach: ['1. J has rank 1, so eigenvalues 3, 0, 0.', '2. Adding I adds +1 to every eigenvalue → 4, 1, 1.', '3. Largest = 4.'],
         solution: '4.'
+      },
+      {
+        id: 'lae-p2-pyq',
+        title: '[GATE DA 2024 Q.61] Singular Values of u u^T',
+        difficulty: 'Medium',
+        type: 'NAT',
+        marks: 2,
+        q: 'Let u = [1, 2, 3, 4, 5]^T and σ1..σ5 be the singular values of M = u u^T. Find Σ σ_i.',
+        ans: '55',
+        hints: [
+          'Hint 1: M = u u^T is symmetric positive semidefinite of rank 1, so only σ1 is non-zero.',
+          'Hint 2: The single non-zero eigenvalue/singular value of u u^T is ||u||² = u^T u.'
+        ],
+        approach: [
+          '1. Rank(u u^T) = 1, so σ2 = σ3 = σ4 = σ5 = 0.',
+          '2. σ1 = trace(u u^T) = 1² + 2² + 3² + 4² + 5² = 1 + 4 + 9 + 16 + 25 = 55.'
+        ],
+        solution: '55 (Official GATE DA 2024 Q.61).'
       }
     ]
   },
@@ -996,6 +1073,25 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: First MIN returns 6, so α = 6 at MAX root.', 'Hint 2: In second MIN, 4 ≤ 6 triggers cutoff!'],
         approach: ['1. First MIN = 6 → α=6.', '2. Second MIN sees 4 ≤ 6 → prunes 9.', '3. Third MIN sees 7 > 6 → must read 3. Only 9 pruned.'],
         solution: 'Only 9 (Option D).'
+      },
+      {
+        id: 'ai-p2-pyq',
+        title: '[GATE DA 2024 Q.23] Admissible Heuristics',
+        difficulty: 'Easy',
+        type: 'MCQ',
+        marks: 1,
+        q: 'Let h1 and h2 be two admissible heuristics used in A* search. Which expression is ALWAYS an admissible heuristic?',
+        opts: ['h1 + h2', 'h1 × h2', 'h1 / h2 (h2 ≠ 0)', '|h1 - h2|'],
+        ans: 'D',
+        hints: [
+          'Hint 1: Admissible means 0 ≤ h(n) ≤ h*(n). Sum or product can exceed h*(n).',
+          'Hint 2: Since 0 ≤ h1 ≤ h* and 0 ≤ h2 ≤ h*, what is the max possible value of |h1 - h2|?'
+        ],
+        approach: [
+          '1. Both h1 and h2 lie in [0, h*(n)].',
+          '2. Therefore |h1 - h2| ≤ max(h1, h2) ≤ h*(n), and |h1 - h2| ≥ 0.'
+        ],
+        solution: '|h1 - h2| (Option D — Official GATE DA 2024 Q.23).'
       }
     ]
   },
@@ -1071,8 +1167,14 @@ const BASE_TOPICS: TopicLesson[] = [
       <rect x="232" y="25" width="175" height="50" rx="8" fill="#1e293b" stroke="#ffa116"/><text x="320" y="55" fill="#ffa116" font-size="12" text-anchor="middle">Avg Speed: 2ab/(a+b)</text>
       <rect x="425" y="25" width="175" height="50" rx="8" fill="#1e293b" stroke="#a855f7"/><text x="512" y="55" fill="#a855f7" font-size="12" text-anchor="middle">Clock: |30H - 5.5M|°</text>
     </svg>`,
-    tricks: ['Painted n×n×n cube: 2-face painted = 12(n-2).'],
-    mistakes: ['Averaging speeds as (a+b)/2.'],
+    tricks: [
+      'Painted n×n×n cube: 2-face painted = 12(n-2).',
+      'Time & Work / Pipes: Take LCM of all times as total work; emptying pipe rate is negative.',
+      'Replacement Avg: New Avg = Old Avg + (New - Old) / n.',
+      'Mixture & Alligation: Cheaper : Dearer = (Dearer - Mean) : (Mean - Cheaper).',
+      'Circular Permutation of n distinct items = (n - 1)! | Swap test: different outcome ⇒ Permutation.'
+    ],
+    mistakes: ['Averaging speeds as (a+b)/2.', 'Adding successive % changes directly instead of a + b + ab/100.'],
     problems: [
       {
         id: 'ga-p1',
@@ -1085,6 +1187,38 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: 2-face painted cubes sit on the 12 edges, excluding corners.'],
         approach: ['1. Each edge has (4 - 2) = 2 middle cubes.', '2. 12 edges × 2 = 24.'],
         solution: '24.'
+      },
+      {
+        id: 'ga-p2-pyq',
+        title: '[GATE DA 2026 Q.2] Product of Digits = 70',
+        difficulty: 'Easy',
+        type: 'MCQ',
+        marks: 1,
+        q: 'The product of the digits of a three-digit number is 70. The sum of the digits of this three-digit number is:',
+        opts: ['12', '14', '16', '18'],
+        ans: 'B',
+        hints: ['Hint 1: Factorize 70 into three single-digit integers (1–9).'],
+        approach: ['1. 70 = 2 × 5 × 7 (unique single-digit factorization).', '2. Sum = 2 + 5 + 7 = 14.'],
+        solution: '14 (Option B — Official GATE DA 2026 Q.2).'
+      },
+      {
+        id: 'ga-p3-pyq',
+        title: '[GATE DA 2025 Q.9] Indices & Exponents',
+        difficulty: 'Medium',
+        type: 'MCQ',
+        marks: 2,
+        q: 'If a real variable x satisfies 3^(x²) = 27 × 9^x, then what is the value of 2^(x²) / (2^x)²?',
+        opts: ['2^-1', '2^0', '2^3', '2^15'],
+        ans: 'C',
+        hints: [
+          'Hint 1: Rewrite 27 × 9^x as 3^(3 + 2x), so x² = 2x + 3.',
+          'Hint 2: Notice 2^(x²) / (2^x)² = 2^(x² - 2x).'
+        ],
+        approach: [
+          '1. 3^(x²) = 3^3 × 3^(2x) ⇒ x² - 2x = 3.',
+          '2. 2^(x²) / 2^(2x) = 2^(x² - 2x) = 2³.'
+        ],
+        solution: '2³ (Option C — Official GATE DA 2025 Q.9).'
       }
     ]
   },

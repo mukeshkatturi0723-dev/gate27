@@ -178,7 +178,7 @@ export const GateDashboard: React.FC<Props> = ({
               Today's Plan ({activeDayPlan.iso}): {activeDayPlan.primarySubject}
             </h3>
             <p className="small muted" style={{ margin: '2px 0 0' }}>
-              Strategy: <strong>1 Primary Subject/day</strong> + <strong>25m Daily Anchor</strong> (Prob/Aptitude/Revision) • {completedDaysCount}/47 days done
+              120-Min Method: <strong>0–55m Concept</strong> → <strong>55–105m PYQ/Practice</strong> → <strong>105–120m Active Recall</strong> (&lt;60% accuracy ⇒ repair next day) • {completedDaysCount}/47 days done
             </p>
           </div>
           <div className="row-gap" style={{ flexWrap: 'wrap' }}>

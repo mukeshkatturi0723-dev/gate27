@@ -1,5 +1,6 @@
 export type ResourceSubject =
   | 'General & PYQs'
+  | 'Reference PDFs & Sheets'
   | 'Databases'
   | 'Python & DSA'
   | 'Probability & Stats'
@@ -233,6 +234,33 @@ export const ALL_INDIA_RESOURCES: ExternalResource[] = [
     subject: 'CS Core',
     url: 'https://nptel.ac.in/courses/106105165',
     whyUse: 'Master Pipelining hazards, Cache Mapping, AMAT, and Instruction Formats for GATE CS.'
+  },
+  {
+    title: 'GATE DA 2024–2026 Subject-Wise Question Bank (195 Official PYQs)',
+    provider: 'Shared Reference PDF (IISc / IITR / IITG)',
+    paper: 'DA',
+    type: 'PYQ Archive',
+    subject: 'Reference PDFs & Sheets',
+    url: 'https://gate2027.iitm.ac.in/download.html',
+    whyUse: '195 original GATE DA 2024–2026 questions grouped by topic with 3-year average marks analysis (Prob 18.3, PDSA 16.0, GA 15.0, ML 13.7, DBMS 12.0).'
+  },
+  {
+    title: 'GATE CS 2027: 45-Day Sprint Plan & High-Yield Cheat Sheets',
+    provider: 'Shared Reference PDF',
+    paper: 'CS',
+    type: 'Notes & Quizzes',
+    subject: 'Reference PDFs & Sheets',
+    url: 'https://gateoverflow.in',
+    whyUse: '120-min daily study method (55m Concept + 50m PYQ + 15m Active Recall), 60% mastery rule, and cheat sheets for DSA, DBMS, OS, LA, and Digital Logic.'
+  },
+  {
+    title: 'Quantitative Aptitude Formula & Shortcut Visual Sheets (13 Topics)',
+    provider: 'Shared Reference PDF',
+    paper: 'BOTH',
+    type: 'Notes & Quizzes',
+    subject: 'Reference PDFs & Sheets',
+    url: 'https://www.geeksforgeeks.org/gate-cs-notes-gq/',
+    whyUse: 'Visual cheat sheets for Logs, Indices, AP/GP, Time & Work (LCM method), Number System, Percentages, Mixture/Alligation, P&C, Trains, and DI.'
   },
   {
     title: 'NPTEL: Digital Circuits & Logic Design (IIT Madras)',

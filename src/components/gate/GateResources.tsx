@@ -182,6 +182,7 @@ export const GateResources: React.FC<Props> = ({ gate, onUpdateGate, onJumpToTop
               onChange={e => setSubjectFilter(e.target.value)}
             >
               <option value="ALL">All Subjects</option>
+              <option value="Reference PDFs & Sheets">Reference PDFs &amp; Sheets</option>
               <option value="General & PYQs">General &amp; PYQs</option>
               <option value="Databases">Databases</option>
               <option value="Python & DSA">Python &amp; DSA</option>
@@ -252,6 +253,7 @@ export const GateResources: React.FC<Props> = ({ gate, onUpdateGate, onJumpToTop
               <option value="ML & AI">ML &amp; AI</option>
               <option value="CS Core">CS Core</option>
               <option value="General & PYQs">General &amp; PYQs</option>
+              <option value="Reference PDFs & Sheets">Reference PDFs &amp; Sheets</option>
             </select>
             <select className="v-select" value={newPaper} onChange={e => setNewPaper(e.target.value as 'DA' | 'CS' | 'BOTH')}>
               <option value="DA">GATE DA</option>

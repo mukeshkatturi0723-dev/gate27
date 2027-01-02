@@ -99,5 +99,28 @@ export const FORMULAS: FormulaCategory[] = [
       'CS Deadlock-free bound: Σ(max_i - 1) + 1 | TLB: h(t+m) + (1-h)(t+2m)',
       'CS IPv4 usable hosts in /n: 2^(32-n) - 2 | Go-Back-N: 2^m - 1'
     ]
+  },
+  {
+    category: '10. Quantitative Aptitude Tricks (Visual Sheets)',
+    paper: 'BOTH',
+    items: [
+      'Logs & Indices: log_a(b) = log_c(b)/log_c(a) | AP: S_n = n/2[2a+(n-1)d] | GP |r|<1: S_∞ = a/(1-r)',
+      'Number System: N = a^p b^q c^r ⇒ Factors = (p+1)(q+1)(r+1) | Divisibility 11: alternating digit sum diff divisible by 11',
+      'Time & Work / Pipes: Take LCM(times) as total work; Emptying pipe rate is negative',
+      'Successive % Change: a + b + ab/100 (use negative for decrease) | Replacement Avg: New = Old + (y-x)/n',
+      'Mixture & Alligation: Cheaper:Dearer = (D-M):(M-C) | Repeated replacement remaining = V(1 - x/V)^n',
+      'Boats & Trains: Boat u=(D+U)/2, Stream v=(D-U)/2 | 1 m/s = 18/5 km/h | Sector Angle = (Val/Total)×360°'
+    ]
+  },
+  {
+    category: '11. CS 45-Day Cheat Sheet (DSA, DBMS, LA)',
+    paper: 'CS',
+    items: [
+      'Master Theorem T(n)=aT(n/b)+f(n): compare f(n) vs n^(log_b a). Loop j<i ⇒ Θ(n²); doubling inner limit ⇒ Θ(n)',
+      'Lossless Binary Decomposition R1,R2: (R1∩R2) → R1 OR (R1∩R2) → R2 | 3NF lossless+dep-preserving always exists',
+      'Conflict Serializability: Add Ti→Tj for RW/WR/WW on same item; acyclic precedence graph ⇔ serializable',
+      'LU Decomposition A=LU: Solve Ly=b (forward), then Ux=y (backward). Doolittle: L has 1s on diag; Crout: U has 1s',
+      '120-Min Study Method: 0–55m Concept + 2–3 examples → 55–105m 5–10 PYQs + Error Log → 105–120m Active Recall (<60% ⇒ repair next session)'
+    ]
   }
 ];
