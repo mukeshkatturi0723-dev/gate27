@@ -71,5 +71,93 @@ export const ALL_INDIA_RESOURCES: ExternalResource[] = [
     type: 'Notes & Quizzes',
     url: 'https://www.geeksforgeeks.org/gate-cs-notes-gq/',
     whyUse: 'Fast revision notes and quizzes for Digital Logic, COA, OS, Computer Networks, TOC, and Compiler Design.'
+  },
+  {
+    title: 'NPTEL: Probability & Statistics (Prof. Somesh Kumar, IIT Kharagpur)',
+    provider: 'NPTEL / IIT Kharagpur',
+    paper: 'DA',
+    type: 'Video Lectures',
+    url: 'https://nptel.ac.in/courses/111105041',
+    whyUse: 'Covers the #1 weightage GATE DA subject (21 marks): Random Variables, Distributions, CLT, and Hypothesis Testing.'
+  },
+  {
+    title: '3Blue1Brown: Essence of Linear Algebra',
+    provider: '3Blue1Brown',
+    paper: 'DA',
+    type: 'Video Lectures',
+    url: 'https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab',
+    whyUse: 'Visual intuition for Rank, Nullity, Eigenvalues, Determinants, and SVD in under 3 hours total.'
+  },
+  {
+    title: 'MIT 18.06 Linear Algebra (Prof. Gilbert Strang)',
+    provider: 'MIT OpenCourseWare',
+    paper: 'DA',
+    type: 'Video Lectures',
+    url: 'https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/',
+    whyUse: 'Deep clarity on Ax = b, Projections, Least Squares, Orthogonal Matrices, and Positive Definiteness.'
+  },
+  {
+    title: 'NPTEL: Database Management System (Prof. Partha Pratim Das, IIT KGP)',
+    provider: 'NPTEL / IIT Kharagpur',
+    paper: 'BOTH',
+    type: 'Video Lectures',
+    url: 'https://nptel.ac.in/courses/106105175',
+    whyUse: 'Comprehensive coverage of ER Diagrams, Relational Algebra, SQL, Normal Forms, and B+ Tree indexing.'
+  },
+  {
+    title: 'NPTEL: Programming, Data Structures & Algorithms using Python (IIT Madras)',
+    provider: 'NPTEL / IIT Madras',
+    paper: 'DA',
+    type: 'Video Lectures',
+    url: 'https://nptel.ac.in/courses/106106145',
+    whyUse: 'IIT Madras Python + DSA course matching GATE DA output tracing, recursion, sorting, and graph traversal.'
+  },
+  {
+    title: 'NPTEL: Artificial Intelligence Search Methods (Prof. Deepak Khemani, IITM)',
+    provider: 'NPTEL / IIT Madras',
+    paper: 'DA',
+    type: 'Video Lectures',
+    url: 'https://nptel.ac.in/courses/106106126',
+    whyUse: 'Best resource for A* admissibility/consistency, Minimax, Alpha-Beta Pruning, and Logic.'
+  },
+  {
+    title: 'GateOverflow GATE DA 2024–2026 Solved Papers',
+    provider: 'GateOverflow',
+    paper: 'DA',
+    type: 'PYQ Archive',
+    url: 'https://gateoverflow.in/exam/gate-da-2024',
+    whyUse: 'Official GATE DA past papers with community-verified step-by-step solutions and edge-case discussions.'
+  },
+  {
+    title: 'GATE Virtual Scientific Calculator Simulator',
+    provider: 'TCS iON / GATE Practice',
+    paper: 'BOTH',
+    type: 'Official',
+    url: 'https://www.tcsion.com/OnlineAssessment/ScientificCalculator/Calculator.html',
+    whyUse: 'Practice NAT numericals using the exact TCS iON calculator interface used in GATE 2027.'
+  },
+  {
+    title: 'NPTEL: Operating Systems Fundamentals (Prof. Santanu Chattopadhyay, IIT KGP)',
+    provider: 'NPTEL / IIT Kharagpur',
+    paper: 'CS',
+    type: 'Video Lectures',
+    url: 'https://nptel.ac.in/courses/106105214',
+    whyUse: 'High-yield CS lectures for CPU Scheduling, Semaphores, Deadlock, Paging, and TLB.'
+  },
+  {
+    title: 'NPTEL: Computer Networks (Prof. Sujoy Ghosh, IIT Kharagpur)',
+    provider: 'NPTEL / IIT Kharagpur',
+    paper: 'CS',
+    type: 'Video Lectures',
+    url: 'https://nptel.ac.in/courses/106105081',
+    whyUse: 'Master IPv4 CIDR subnetting, TCP congestion control, Sliding Window, and CRC for GATE CS.'
+  },
+  {
+    title: 'StatQuest with Josh Starmer (ML & Statistics)',
+    provider: 'StatQuest',
+    paper: 'DA',
+    type: 'Notes & Quizzes',
+    url: 'https://statquest.org/',
+    whyUse: 'Crystal-clear visual explanations for PCA, SVM, Ridge/Lasso, ROC-AUC, p-values, and Naive Bayes.'
   }
 ];

@@ -2,16 +2,24 @@ import React, { useState } from 'react';
 import {
   Bell,
   Calendar,
+  Check,
   CheckCircle2,
   Clock,
+  Copy,
   Download,
   FileText,
+  KeyRound,
   Layers,
   Plus,
   Sparkles,
   Trash2,
   Upload
 } from 'lucide-react';
+import {
+  buildSyncKeyFromCurrentState,
+  clearLocalPinAuth,
+  loadStoredPinAuth
+} from '../../store/pinAuth';
 import {
   ActiveRoute,
   GateProgressState,
@@ -74,6 +82,8 @@ export const SharedModules: React.FC<Props> = ({
   // Local API Key input in Settings
   const [localKeyDraft, setLocalKeyDraft] = useState(() => localStorage.getItem('gate_gemini_key') || '');
   const [keySavedMsg, setKeySavedMsg] = useState('');
+  const [syncKeyCopied, setSyncKeyCopied] = useState(false);
+  const [syncKeyPreview, setSyncKeyPreview] = useState('');
 
   const gateMastered = Object.values(gate.completedTopics).filter(Boolean).length;
   const gateSolved = Object.values(gate.solvedProblems).filter(Boolean).length;
@@ -685,6 +695,66 @@ Include: 1) Completed Work, 2) Weak/Pending Areas, 3) Recommended Next Steps, 4)
             </button>
           </div>
           {keySavedMsg && <span className="small" style={{ color: 'var(--success)' }}>{keySavedMsg}</span>}
+
+          <h3 style={{ margin: '8px 0 0', fontSize: 15 }}>Device PIN &amp; Cross-Device Sync Key</h3>
+          <p className="small muted" style={{ margin: 0 }}>
+            Use the <strong>same PIN</strong> on both your laptop and mobile. Generate &amp; copy your Sync Key here, then choose <em>Use Key (Other Device)</em> on your second device.
+          </p>
+          <div className="row-gap" style={{ flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                const auth = loadStoredPinAuth();
+                if (!auth) {
+                  setSyncKeyPreview('No PIN set on this device yet. Lock & create a PIN first.');
+                  return;
+                }
+                const key = buildSyncKeyFromCurrentState(auth, true);
+                setSyncKeyPreview(key);
+                if (navigator.clipboard) {
+                  navigator.clipboard.writeText(key).catch(() => {});
+                  setSyncKeyCopied(true);
+                  setTimeout(() => setSyncKeyCopied(false), 2000);
+                }
+              }}
+            >
+              {syncKeyCopied ? <Check size={13} /> : <KeyRound size={13} />}
+              {syncKeyCopied ? 'Sync Key Copied!' : 'Generate & Copy Sync Key'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm btn-secondary"
+              onClick={() => {
+                clearLocalPinAuth();
+                window.location.reload();
+              }}
+            >
+              Reset Device PIN
+            </button>
+          </div>
+          {syncKeyPreview && (
+            <div className="row-gap" style={{ alignItems: 'stretch' }}>
+              <textarea
+                readOnly
+                className="v-textarea"
+                rows={2}
+                value={syncKeyPreview}
+                style={{ fontFamily: 'monospace', fontSize: 11 }}
+              />
+              <button
+                type="button"
+                className="btn btn-sm btn-secondary"
+                onClick={() => {
+                  navigator.clipboard?.writeText(syncKeyPreview).catch(() => {});
+                  setSyncKeyCopied(true);
+                  setTimeout(() => setSyncKeyCopied(false), 2000);
+                }}
+              >
+                <Copy size={13} />
+              </button>
+            </div>
+          )}
 
           <h3 style={{ margin: '8px 0 0', fontSize: 15 }}>Data Backup &amp; Restore</h3>
           <div className="row-gap">

@@ -210,6 +210,26 @@ const BASE_TOPICS: TopicLesson[] = [
           '3. n = floor(4107 / 21) = 195.'
         ],
         solution: '195. (Pr=12 is a classic GATE distractor!)'
+      },
+      {
+        id: 'dbn-p3',
+        title: 'Highest Normal Form Check (BCNF vs 3NF)',
+        difficulty: 'Medium',
+        type: 'MCQ',
+        marks: 2,
+        q: 'Relation R(A,B,C,D) has FDs: AB → C, C → D, D → A. Which is the highest normal form satisfied by R?',
+        opts: ['1NF only', '2NF only', '3NF (not BCNF)', 'BCNF'],
+        ans: 'C',
+        hints: [
+          'Hint 1: Find all candidate keys first (B must be in every key since B is not on any RHS).',
+          'Hint 2: Candidate keys are AB, BC, BD. Check if C → D or D → A has a superkey on LHS.'
+        ],
+        approach: [
+          '1. Candidate keys: AB, BC, BD (prime attributes: A, B, C, D — all attributes are prime!).',
+          '2. Since every attribute is prime, R is automatically in 3NF (and 2NF).',
+          '3. In C → D, C is NOT a superkey, so R violates BCNF.'
+        ],
+        solution: '3NF (not BCNF).'
       }
     ]
   },
@@ -324,6 +344,26 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: Count every call where c += 1 executes.', 'Hint 2: n=6..2 each expand once when not in memo, and each hits its two children.'],
         approach: ['1. Unique n >= 2 computed: 6, 5, 4, 3, 2 (5 nodes).', '2. Each makes 2 recursive calls (5 × 2 = 10) + 1 initial call f(6) = 11.'],
         solution: '11 calls.'
+      },
+      {
+        id: 'py-p3',
+        title: 'Late-Binding Closure in Loop',
+        difficulty: 'GATE-Level',
+        type: 'NAT',
+        marks: 2,
+        q: 'funcs = [lambda x: x + i for i in range(4)]\nprint(funcs[0](10) + funcs[2](10))',
+        ans: '26',
+        hints: [
+          'Hint 1: Python closures bind loop variables by reference (late binding), not by value at creation.',
+          'Hint 2: After the loop finishes, what is the final value of i?'
+        ],
+        approach: [
+          '1. Loop ends with i = 3.',
+          '2. Every lambda looks up i at call time, so i = 3 for all of them.',
+          '3. funcs[0](10) = 10 + 3 = 13; funcs[2](10) = 10 + 3 = 13.',
+          '4. Sum = 13 + 13 = 26.'
+        ],
+        solution: '26 (Classic Python closure trap!).'
       }
     ]
   },
@@ -376,6 +416,24 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: Imagine 1000 items total: 500 from A, 300 from B, 200 from C.', 'Hint 2: Count defects from each: 10, 9, 10.'],
         approach: ['1. Defects: A=10, B=9, C=10 (total 29).', '2. Ratio from C = 10 / 29 ≈ 0.345.'],
         solution: '0.345.'
+      },
+      {
+        id: 'pb-p2',
+        title: 'At Least One Event Complement',
+        difficulty: 'Easy',
+        type: 'NAT',
+        marks: 1,
+        q: 'Three independent servers have failure probabilities 0.1, 0.2, and 0.25. What is the probability that at least one server fails?',
+        ans: '0.46',
+        hints: [
+          'Hint 1: "At least one fails" is the complement of "none fail".',
+          'Hint 2: P(none fail) = (1 - 0.1)(1 - 0.2)(1 - 0.25).'
+        ],
+        approach: [
+          '1. P(none fail) = 0.9 × 0.8 × 0.75 = 0.54.',
+          '2. P(at least one fails) = 1 - 0.54 = 0.46.'
+        ],
+        solution: '0.46.'
       }
     ]
   },
@@ -421,6 +479,25 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: Exponential is memoryless: past waiting time does not matter.'],
         approach: ['1. P(X > 5+5 | X > 5) = P(X > 5) = 0.35.'],
         solution: '0.35.'
+      },
+      {
+        id: 'rv-p2',
+        title: 'Poisson Variance & Second Moment',
+        difficulty: 'Medium',
+        type: 'NAT',
+        marks: 2,
+        q: 'If X ~ Poisson(λ) satisfies P(X = 1) = P(X = 2), find E[X²].',
+        ans: '6',
+        hints: [
+          'Hint 1: Set e^(-λ)λ = e^(-λ)λ²/2 to find λ.',
+          'Hint 2: For Poisson(λ), E[X] = λ and Var(X) = λ. Use E[X²] = Var(X) + (E[X])².'
+        ],
+        approach: [
+          '1. λ = λ²/2 and λ > 0 gives λ = 2.',
+          '2. E[X] = 2, Var(X) = 2.',
+          '3. E[X²] = 2 + 2² = 6.'
+        ],
+        solution: '6.'
       }
     ]
   },
@@ -466,6 +543,23 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: All row sums and column sums are 50; grand total is 100.', 'Hint 2: Expected count E = (50×50)/100 = 25 for every cell.'],
         approach: ['1. O = 30, 20, 20, 30; E = 25 each.', '2. χ² = 4 × (5²/25) = 4.'],
         solution: '4.00.'
+      },
+      {
+        id: 'st-p2',
+        title: 'Sample Size for Halving Confidence Interval',
+        difficulty: 'Easy',
+        type: 'NAT',
+        marks: 1,
+        q: 'A 95% confidence interval for population mean has width 12 with n = 25 samples (σ known). How many samples are needed to reduce the width to 6?',
+        ans: '100',
+        hints: [
+          'Hint 1: Margin of error is proportional to 1 / √n.'
+        ],
+        approach: [
+          '1. To halve the width (12 → 6), √n must double.',
+          '2. Thus n must be 4 × 25 = 100.'
+        ],
+        solution: '100.'
       }
     ]
   },
@@ -511,6 +605,23 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: Check if Row 3 is a linear combination of Row 1 and Row 2.'],
         approach: ['1. Notice 2(Row 2) - Row 1 gives x + 3y + 5z = 9.', '2. Matching coefficient of z gives k = 5.'],
         solution: 'k = 5.'
+      },
+      {
+        id: 'la-p2',
+        title: 'Rank of Outer Product Matrix',
+        difficulty: 'Easy',
+        type: 'NAT',
+        marks: 1,
+        q: 'Let u = [1, 2, 3]^T and v = [4, 5, 6, 7]^T. What is the rank of the 3×4 matrix A = u v^T?',
+        ans: '1',
+        hints: [
+          'Hint 1: Every column of u v^T is a scalar multiple of u.'
+        ],
+        approach: [
+          '1. Since u ≠ 0 and v ≠ 0, A is non-zero.',
+          '2. All columns are multiples of u, so dim(Col(A)) = 1.'
+        ],
+        solution: '1.'
       }
     ]
   },
@@ -777,6 +888,25 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: Each layer adds (inputs × units) + units biases.'],
         approach: ['1. 10×8+8 = 88.', '2. 8×4+4 = 36.', '3. 4×1+1 = 5.', '4. Total = 129.'],
         solution: '129 parameters.'
+      },
+      {
+        id: 'ml-p2',
+        title: 'F1-Score from Confusion Matrix',
+        difficulty: 'Medium',
+        type: 'NAT',
+        marks: 2,
+        q: 'A binary classifier produces TP = 40, FP = 10, FN = 10, TN = 40. Compute the F1-score.',
+        ans: '0.8',
+        hints: [
+          'Hint 1: Precision = TP / (TP + FP), Recall = TP / (TP + FN).',
+          'Hint 2: F1 = 2 × Precision × Recall / (Precision + Recall).'
+        ],
+        approach: [
+          '1. Precision = 40 / 50 = 0.8.',
+          '2. Recall = 40 / 50 = 0.8.',
+          '3. F1 = 2 × 0.8 × 0.8 / (0.8 + 0.8) = 0.8.'
+        ],
+        solution: '0.8.'
       }
     ]
   },

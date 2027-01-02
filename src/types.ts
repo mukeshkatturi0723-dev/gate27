@@ -152,6 +152,8 @@ export interface GateProgressState {
   resourceNotes: Record<string, string>;
   targetMarksDA: number;
   targetMarksCS: number;
+  currentPlanDay?: number;
+  completedPlanDays?: Record<number, boolean>;
 }
 
 export type TaskStatus = 'not_started' | 'in_progress' | 'completed' | 'skipped';

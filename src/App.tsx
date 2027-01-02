@@ -15,6 +15,7 @@ import {
   FolderGit2,
   GraduationCap,
   LayoutDashboard,
+  Lock,
   Map,
   Menu,
   Moon,
@@ -61,6 +62,8 @@ import { PlacementOAsAndDefense } from './components/placement/PlacementOAsAndDe
 import { AIMentorWorkspace } from './components/ai/AIMentorWorkspace';
 import { SharedModules } from './components/shared/SharedModules';
 import { VirtualCalculator } from './components/VirtualCalculator';
+import { PinLockScreen } from './components/PinLockScreen';
+import { isSessionUnlocked, setSessionUnlocked } from './store/pinAuth';
 
 interface NavEntry {
   id: ActiveRoute;
@@ -85,6 +88,7 @@ export function App() {
   const [activeMock, setActiveMock] = useState<MockTest | null>(null);
 
   // Global utilities
+  const [unlocked, setUnlocked] = useState<boolean>(() => isSessionUnlocked());
   const [calcOpen, setCalcOpen] = useState(false);
   const [timerSec, setTimerSec] = useState(0);
   const [timerOn, setTimerOn] = useState(false);
@@ -206,6 +210,20 @@ export function App() {
   ).length;
 
   const currentWsNav = workspace === 'gate' ? gateNav : placementNav;
+
+  if (!unlocked) {
+    return (
+      <PinLockScreen
+        onUnlocked={restored => {
+          if (restored) {
+            setGate(loadGateState());
+            setPlacement(loadPlacementState());
+          }
+          setUnlocked(true);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="v-shell">
@@ -330,6 +348,18 @@ export function App() {
                 <Calculator size={14} /> Calculator
               </button>
             )}
+
+            <button
+              type="button"
+              className="btn btn-ghost btn-icon"
+              onClick={() => {
+                setSessionUnlocked(false);
+                setUnlocked(false);
+              }}
+              title="Lock App (PIN)"
+            >
+              <Lock size={15} />
+            </button>
 
             <button
               type="button"

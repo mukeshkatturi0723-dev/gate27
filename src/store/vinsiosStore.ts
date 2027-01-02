@@ -41,7 +41,9 @@ export const DEFAULT_GATE_STATE: GateProgressState = {
   recentResources: [],
   resourceNotes: {},
   targetMarksDA: 55,
-  targetMarksCS: 50
+  targetMarksCS: 50,
+  currentPlanDay: 1,
+  completedPlanDays: {}
 };
 
 export const DEFAULT_PLACEMENT_STATE: PlacementState = {

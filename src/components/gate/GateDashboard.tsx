@@ -1,7 +1,7 @@
 import React from 'react';
-import { Calendar, CheckCircle2, Flame, RotateCcw, Target, Play, Sparkles } from 'lucide-react';
+import { Calendar, CheckCircle2, ChevronLeft, ChevronRight, Flame, RotateCcw, Target, Play, Sparkles } from 'lucide-react';
 import { TOPICS } from '../../data/topics';
-import { DAILY_MISSION, MARKS_PLAN } from '../../data/roadmap';
+import { DAILY_STUDY_PLAN, MARKS_PLAN, getDayPlanByNumber } from '../../data/roadmap';
 import { GateProgressState, ActiveRoute } from '../../types';
 import { getExamCountdowns, getTodayISO } from '../../store/vinsiosStore';
 import { StudyCalendar } from '../StudyCalendar';
@@ -69,12 +69,41 @@ export const GateDashboard: React.FC<Props> = ({
   const diagTotal = MARKS_PLAN.reduce((sum, r) => sum + (Number(gate.diagScores[r.id]) || 0), 0);
   const stillNeededTotal = MARKS_PLAN.reduce((sum, r) => sum + Math.max(0, r.aim - (Number(gate.diagScores[r.id]) || 0)), 0);
 
+  const currentPlanDay = Math.max(1, Math.min(DAILY_STUDY_PLAN.length, gate.currentPlanDay || 1));
+  const activeDayPlan = getDayPlanByNumber(currentPlanDay);
+  const completedDaysMap = gate.completedPlanDays || {};
+  const isCurrentDayDone = Boolean(completedDaysMap[currentPlanDay]);
+  const completedDaysCount = Object.values(completedDaysMap).filter(Boolean).length;
+
   const toggleMission = (id: string) => {
     onUpdateGate(prev => ({
       ...prev,
       missions: { ...prev.missions, [id]: !prev.missions[id] },
       dailyActivity: { ...prev.dailyActivity, [todayISO]: (prev.dailyActivity[todayISO] || 0) + 1 }
     }));
+  };
+
+  const setPlanDay = (dayNum: number) => {
+    const clamped = Math.max(1, Math.min(DAILY_STUDY_PLAN.length, dayNum));
+    onUpdateGate(prev => ({ ...prev, currentPlanDay: clamped }));
+  };
+
+  const completeDayAndAdvance = () => {
+    onUpdateGate(prev => {
+      const nextCompleted = { ...(prev.completedPlanDays || {}), [currentPlanDay]: true };
+      const nextMissions = { ...prev.missions };
+      activeDayPlan.tasks.forEach(t => {
+        nextMissions[t.id] = true;
+      });
+      const nextDay = currentPlanDay < DAILY_STUDY_PLAN.length ? currentPlanDay + 1 : currentPlanDay;
+      return {
+        ...prev,
+        missions: nextMissions,
+        completedPlanDays: nextCompleted,
+        currentPlanDay: nextDay,
+        dailyActivity: { ...prev.dailyActivity, [todayISO]: (prev.dailyActivity[todayISO] || 0) + 2 }
+      };
+    });
   };
 
   const markRevisionDone = (topicId: string) => {
@@ -133,27 +162,56 @@ export const GateDashboard: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* Today's Mission */}
+      {/* Today's Mission (Dynamic Day-by-Day Plan) */}
       <div className="card">
-        <div className="row-gap" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
+        <div className="row-gap" style={{ justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: 10 }}>
           <div>
-            <h3 style={{ margin: 0, fontSize: 15 }}>Today's Actionable Mission</h3>
+            <div className="row-gap" style={{ flexWrap: 'wrap', marginBottom: 4 }}>
+              <span className="badge badge-da">Day {activeDayPlan.dayNumber} / {DAILY_STUDY_PLAN.length}</span>
+              <span className="tag tag-must">{activeDayPlan.weekLabel}</span>
+              <span className="tag tag-blue">{activeDayPlan.primarySubject}</span>
+              {isCurrentDayDone && <span className="tag tag-ok">✓ Day Completed</span>}
+            </div>
+            <h3 style={{ margin: 0, fontSize: 15 }}>
+              Today's Plan ({activeDayPlan.iso}): {activeDayPlan.primarySubject}
+            </h3>
             <p className="small muted" style={{ margin: '2px 0 0' }}>
-              Recommended order • Click any task to launch its learning module
+              Strategy: <strong>1 Primary Subject/day</strong> + <strong>25m Daily Anchor</strong> (Prob/Aptitude/Revision) • {completedDaysCount}/47 days done
             </p>
           </div>
-          <span className="badge badge-da">
-            {DAILY_MISSION.filter(m => gate.missions[m.id]).length}/{DAILY_MISSION.length} Completed
-          </span>
+          <div className="row-gap" style={{ flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-sm btn-secondary"
+              disabled={currentPlanDay <= 1}
+              onClick={() => setPlanDay(currentPlanDay - 1)}
+              title="Previous Day"
+            >
+              <ChevronLeft size={14} /> Prev
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm btn-secondary"
+              disabled={currentPlanDay >= DAILY_STUDY_PLAN.length}
+              onClick={() => setPlanDay(currentPlanDay + 1)}
+              title="Next Day"
+            >
+              Next <ChevronRight size={14} />
+            </button>
+            <span className="badge badge-da">
+              {activeDayPlan.tasks.filter(t => gate.missions[t.id]).length}/{activeDayPlan.tasks.length} Tasks
+            </span>
+          </div>
         </div>
+
         <div className="stack-sm">
-          {DAILY_MISSION.map((m, idx) => {
+          {activeDayPlan.tasks.map((m, idx) => {
             const done = Boolean(gate.missions[m.id]);
             return (
               <div
                 key={m.id}
                 className="v-card-elevated row-gap"
-                style={{ justifyContent: 'space-between', opacity: done ? 0.72 : 1 }}
+                style={{ justifyContent: 'space-between', opacity: done ? 0.72 : 1, flexWrap: 'wrap' }}
               >
                 <div className="row-gap" style={{ flex: 1 }}>
                   <input
@@ -168,20 +226,40 @@ export const GateDashboard: React.FC<Props> = ({
                     </div>
                     <div className="row-gap small muted" style={{ marginTop: 2 }}>
                       <span className="tag tag-must">{m.tag}</span>
-                      <span>Est. 30–45 min</span>
+                      <span>Est. {m.durationMin} min</span>
                     </div>
                   </div>
                 </div>
                 <button
                   type="button"
                   className="btn btn-sm btn-secondary"
-                  onClick={() => (m.action === 'mock' ? onStartMock(m.target) : onJumpToTopic(m.target))}
+                  onClick={() => {
+                    if (m.action === 'mock') onStartMock(m.target);
+                    else if (m.action === 'resource') onNavigate('gate-resources');
+                    else onJumpToTopic(m.target);
+                  }}
                 >
                   Open
                 </button>
               </div>
             );
           })}
+        </div>
+
+        <div className="row-gap" style={{ justifyContent: 'space-between', flexWrap: 'wrap', marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--border)' }}>
+          <span className="small muted">
+            Finished Day {activeDayPlan.dayNumber}? Mark it complete to unlock Day {Math.min(DAILY_STUDY_PLAN.length, activeDayPlan.dayNumber + 1)}!
+          </span>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={completeDayAndAdvance}
+          >
+            <CheckCircle2 size={14} />{' '}
+            {currentPlanDay < DAILY_STUDY_PLAN.length
+              ? `Complete Day ${currentPlanDay} & Advance to Day ${currentPlanDay + 1} →`
+              : 'Mark Final Exam Day Complete ✓'}
+          </button>
         </div>
       </div>
 
@@ -276,6 +354,9 @@ export const GateDashboard: React.FC<Props> = ({
             <StudyCalendar
               todayISO={todayISO}
               dailyActivity={gate.dailyActivity}
+              completedPlanDays={completedDaysMap}
+              activePlanDay={currentPlanDay}
+              onSelectPlanDay={setPlanDay}
               onJumpTopic={(id: string) => onJumpToTopic(id)}
               onStartMock={onStartMock}
             />
