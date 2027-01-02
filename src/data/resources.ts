@@ -38,13 +38,31 @@ export const ALL_INDIA_RESOURCES: ExternalResource[] = [
     whyUse: 'Confirm both CS and DA papers on your application, download admit card, and check results (19 March 2027).'
   },
   {
-    title: 'Official GATE Previous Year Papers & Keys (2007–2026)',
-    provider: 'IIT Madras / Organizing IITs',
+    title: 'GATE 2026 Official Papers & Keys (IIT Guwahati)',
+    provider: 'IIT Guwahati',
     paper: 'BOTH',
     type: 'PYQ Archive',
     subject: 'General & PYQs',
-    url: 'https://gate2027.iitm.ac.in/download.html',
-    whyUse: 'Download official DA 2024–2026 and CS 2015–2026 master PDFs and official answer keys.'
+    url: 'https://gate2026.iitg.ac.in',
+    whyUse: 'Official GATE 2026 CS & DA Master Question Papers and Final Answer Keys.'
+  },
+  {
+    title: 'GATE 2025 Official Papers & Keys (IIT Roorkee)',
+    provider: 'IIT Roorkee',
+    paper: 'BOTH',
+    type: 'PYQ Archive',
+    subject: 'General & PYQs',
+    url: 'https://gate2025.iitr.ac.in',
+    whyUse: 'Official GATE 2025 CS & DA Master Question Papers and Final Answer Keys.'
+  },
+  {
+    title: 'GATE 2024 Official Papers & Keys (IISc Bengaluru)',
+    provider: 'IISc Bengaluru',
+    paper: 'BOTH',
+    type: 'PYQ Archive',
+    subject: 'General & PYQs',
+    url: 'https://gate2024.iisc.ac.in',
+    whyUse: 'Official GATE 2024 CS & DA Master Question Papers and Final Answer Keys.'
   },
   {
     title: 'GATE Virtual Scientific Calculator Simulator',
@@ -56,31 +74,13 @@ export const ALL_INDIA_RESOURCES: ExternalResource[] = [
     whyUse: 'Practice NAT numericals using the exact TCS iON calculator interface used in GATE 2027.'
   },
   {
-    title: 'GateOverflow PYQ Archive & Virtual Books',
+    title: 'GateOverflow PYQ Archive & Virtual Books (DA & CS)',
     provider: 'GateOverflow Community',
     paper: 'BOTH',
     type: 'PYQ Archive',
     subject: 'General & PYQs',
     url: 'https://gateoverflow.in',
-    whyUse: 'India’s #1 free topic-wise GATE PYQ bank with peer-verified solutions, edge cases, and free downloadable PDF books.'
-  },
-  {
-    title: 'GateOverflow GATE DA 2024–2026 Solved Papers',
-    provider: 'GateOverflow',
-    paper: 'DA',
-    type: 'PYQ Archive',
-    subject: 'General & PYQs',
-    url: 'https://gateoverflow.in/exam/gate-da-2024',
-    whyUse: 'Official GATE DA past papers with community-verified step-by-step solutions and edge-case discussions.'
-  },
-  {
-    title: 'GeeksforGeeks GATE DA Tutorial & Quizzes',
-    provider: 'GeeksforGeeks',
-    paper: 'DA',
-    type: 'Notes & Quizzes',
-    subject: 'General & PYQs',
-    url: 'https://www.geeksforgeeks.org/gate-data-science-and-artificial-intelligence-tutorial/',
-    whyUse: 'Topic-by-topic concise notes and free subject quizzes tailored specifically to the GATE DA syllabus.'
+    whyUse: 'India’s #1 free topic-wise GATE PYQ bank (DA 2024–2026 & CS 2015–2026) with peer-verified solutions and free PDF books.'
   },
   {
     title: 'GeeksforGeeks GATE CS Notes & Last-Minute Sheets',
@@ -237,30 +237,30 @@ export const ALL_INDIA_RESOURCES: ExternalResource[] = [
   },
   {
     title: 'GATE DA 2024–2026 Subject-Wise Question Bank (195 Official PYQs)',
-    provider: 'Shared Reference PDF (IISc / IITR / IITG)',
+    provider: 'Built-in Reference (IISc / IITR / IITG)',
     paper: 'DA',
     type: 'PYQ Archive',
     subject: 'Reference PDFs & Sheets',
-    url: 'https://gate2027.iitm.ac.in/download.html',
-    whyUse: '195 original GATE DA 2024–2026 questions grouped by topic with 3-year average marks analysis (Prob 18.3, PDSA 16.0, GA 15.0, ML 13.7, DBMS 12.0).'
+    url: 'https://gate2026.iitg.ac.in',
+    whyUse: '195 original GATE DA 2024–2026 questions grouped by topic. Open the "Cheat Sheets & 195-PYQ Analysis" tab above for the full breakdown!'
   },
   {
     title: 'GATE CS 2027: 45-Day Sprint Plan & High-Yield Cheat Sheets',
-    provider: 'Shared Reference PDF',
+    provider: 'Built-in Reference',
     paper: 'CS',
     type: 'Notes & Quizzes',
     subject: 'Reference PDFs & Sheets',
     url: 'https://gateoverflow.in',
-    whyUse: '120-min daily study method (55m Concept + 50m PYQ + 15m Active Recall), 60% mastery rule, and cheat sheets for DSA, DBMS, OS, LA, and Digital Logic.'
+    whyUse: '120-min daily study method, 60% mastery rule, and DSA/DBMS/OS/LA/Digital Logic cheat sheets (viewable in the Cheat Sheets tab above).'
   },
   {
     title: 'Quantitative Aptitude Formula & Shortcut Visual Sheets (13 Topics)',
-    provider: 'Shared Reference PDF',
+    provider: 'Built-in Reference',
     paper: 'BOTH',
     type: 'Notes & Quizzes',
     subject: 'Reference PDFs & Sheets',
     url: 'https://www.geeksforgeeks.org/gate-cs-notes-gq/',
-    whyUse: 'Visual cheat sheets for Logs, Indices, AP/GP, Time & Work (LCM method), Number System, Percentages, Mixture/Alligation, P&C, Trains, and DI.'
+    whyUse: 'All 13 visual formula sheets (Logs, Time & Work, Number System, Percentages, Mixture, P&C, Trains, DI) — viewable in the Cheat Sheets tab above.'
   },
   {
     title: 'NPTEL: Digital Circuits & Logic Design (IIT Madras)',

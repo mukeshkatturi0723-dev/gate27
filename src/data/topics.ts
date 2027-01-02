@@ -302,6 +302,19 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: Add 1 to each dimension for the "all" level.', 'Hint 2: Multiply (3+1) × (2+1) × (4+1).'],
         approach: ['1. Levels + 1: 4, 3, 5.', '2. Product: 4 × 3 × 5 = 60.'],
         solution: '60 cuboids.'
+      },
+      {
+        id: 'wh-p2-pyq',
+        title: '[GATE DA 2026 Q.43] Concept Hierarchy Cuboids',
+        difficulty: 'Easy',
+        type: 'MCQ',
+        marks: 2,
+        q: 'Three dimensions each have a 3-level concept hierarchy (Day→Month→Year, City→State→Country, Item→Item Type→Item Category). Total number of possible data cuboids?',
+        opts: ['4^3', '2^3', '2!', '4!'],
+        ans: 'A',
+        hints: ['Hint 1: Each 3-level hierarchy has 3 + 1 ("all") = 4 choices.'],
+        approach: ['1. Cuboids = (L1 + 1)(L2 + 1)(L3 + 1) = 4 × 4 × 4 = 4³.'],
+        solution: '4³ (Option A — Official GATE DA 2026 Q.43).'
       }
     ]
   },
@@ -921,6 +934,18 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: Count pairs (i < j) where A[i] > A[j].'],
         approach: ['1. 5 beats 3,4,1,2 (4).', '2. 3 beats 1,2 (2).', '3. 4 beats 1,2 (2).', '4. Total = 4 + 2 + 2 = 8.'],
         solution: '8 swaps.'
+      },
+      {
+        id: 'dsas-p2-pyq',
+        title: '[GATE DA 2026 Q.31] Recursive Binary Search Comparisons',
+        difficulty: 'Medium',
+        type: 'NAT',
+        marks: 1,
+        q: 'Let A be a sorted array of 1000 distinct integers. In recursive binary search (each step checks <, =, > with middle element), what is the MAXIMUM number of comparisons if y is NOT in A?',
+        ans: '10',
+        hints: ['Hint 1: Each comparison splits the remaining subarray into at most floor(n/2).'],
+        approach: ['1. Max comparisons = floor(log2(1000)) + 1 = 9 + 1 = 10.'],
+        solution: '10 comparisons (Official GATE DA 2026 Q.31).'
       }
     ]
   },
@@ -984,6 +1009,18 @@ const BASE_TOPICS: TopicLesson[] = [
           '3. F1 = 2 × 0.8 × 0.8 / (0.8 + 0.8) = 0.8.'
         ],
         solution: '0.8.'
+      },
+      {
+        id: 'ml-p3-pyq',
+        title: '[GATE DA 2026 Q.56] MLP Parameters (No Bias)',
+        difficulty: 'Easy',
+        type: 'NAT',
+        marks: 2,
+        q: 'A fully-connected MLP has 30 input neurons, hidden layer 1 with 4 neurons, hidden layer 2 with 3 neurons, and 1 output neuron. Assume NO bias parameters are used. Total learnable parameters?',
+        ans: '135',
+        hints: ['Hint 1: Without biases, each layer has (in × out) weights only.'],
+        approach: ['1. 30×4 + 4×3 + 3×1 = 120 + 12 + 3 = 135.'],
+        solution: '135 parameters (Official GATE DA 2026 Q.56).'
       }
     ]
   },
@@ -1028,6 +1065,19 @@ const BASE_TOPICS: TopicLesson[] = [
         hints: ['Hint 1: Assign each point to nearest of 0 and 14 (midpoint 7).'],
         approach: ['1. {0, 4, 5} → mean = 3; {9, 14} → mean = 11.5.', '2. Midpoint 7.25 keeps the same clusters → stable at 3.00.'],
         solution: '3.00.'
+      },
+      {
+        id: 'mlu-p2-pyq',
+        title: '[GATE DA 2026 Q.11] Angle Between Principal Components',
+        difficulty: 'Easy',
+        type: 'MCQ',
+        marks: 1,
+        q: 'PCA reduces a 100-dimensional feature space to 10 dimensions. What is the angle θ between the first and tenth principal components?',
+        opts: ['θ = 0°', 'θ = 90°', '90° < θ ≤ 180°', '0 < θ < 90°'],
+        ans: 'B',
+        hints: ['Hint 1: Principal components are eigenvectors of a symmetric covariance matrix.'],
+        approach: ['1. Principal components are mutually orthogonal, so θ = 90°.'],
+        solution: 'θ = 90° (Option B — Official GATE DA 2026 Q.11).'
       }
     ]
   },

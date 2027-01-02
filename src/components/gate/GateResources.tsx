@@ -3,6 +3,11 @@ import { Bookmark, CheckCircle2, ExternalLink, Plus, Search, Trash2 } from 'luci
 import { ALL_INDIA_RESOURCES, ExternalResource, ResourceSubject } from '../../data/resources';
 import { FORMULAS } from '../../data/formulas';
 import { GATE_SYLLABUS_CATALOG } from '../../data/syllabusCatalog';
+import {
+  CS_SPRINT_CHEAT_SHEETS,
+  DA_HIGH_WEIGHT_TOPICS,
+  QUANT_VISUAL_SHEETS
+} from '../../data/referenceSheets';
 import { GateProgressState } from '../../types';
 
 const CUSTOM_RES_KEY = 'vinsios_custom_resources_v1';
@@ -23,7 +28,7 @@ interface Props {
 }
 
 export const GateResources: React.FC<Props> = ({ gate, onUpdateGate, onJumpToTopic }) => {
-  const [tab, setTab] = useState<'library' | 'formulas' | 'syllabus'>('library');
+  const [tab, setTab] = useState<'library' | 'cheatsheets' | 'formulas' | 'syllabus'>('library');
   const [paperFilter, setPaperFilter] = useState<'ALL' | 'DA' | 'CS' | 'BOTH'>('ALL');
   const [subjectFilter, setSubjectFilter] = useState<string>('ALL');
   const [typeFilter, setTypeFilter] = useState<string>('ALL');
@@ -132,6 +137,13 @@ export const GateResources: React.FC<Props> = ({ gate, onUpdateGate, onJumpToTop
             onClick={() => setTab('library')}
           >
             Resource Library
+          </button>
+          <button
+            type="button"
+            className={`pill-btn ${tab === 'cheatsheets' ? 'active' : ''}`}
+            onClick={() => setTab('cheatsheets')}
+          >
+            Cheat Sheets &amp; 195-PYQ Analysis
           </button>
           <button
             type="button"
@@ -342,6 +354,109 @@ export const GateResources: React.FC<Props> = ({ gate, onUpdateGate, onJumpToTop
               </div>
             );
           })}
+        </div>
+      )}
+
+      {tab === 'cheatsheets' && (
+        <div className="stack-md">
+          <div className="card stack-sm">
+            <div className="row-gap" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: 15 }}>
+                  GATE DA 2024–2026 (195 Official PYQs) — High-Yield Topic Ranking
+                </h3>
+                <p className="small muted" style={{ margin: '2px 0 0' }}>
+                  Topics marked <strong>All 3 Yrs</strong> appeared in 2024, 2025, AND 2026. Click Study to jump right in.
+                </p>
+              </div>
+              <span className="badge badge-da">195 Qs • 300 Total Marks</span>
+            </div>
+            <div className="v-table-wrap">
+              <table className="v-table">
+                <thead>
+                  <tr>
+                    <th>Topic</th>
+                    <th>Subject</th>
+                    <th>3-Yr Qs</th>
+                    <th>3-Yr Marks</th>
+                    <th>Frequency</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {DA_HIGH_WEIGHT_TOPICS.filter(
+                    t =>
+                      !search ||
+                      t.topic.toLowerCase().includes(search.toLowerCase()) ||
+                      t.subject.toLowerCase().includes(search.toLowerCase())
+                  ).map(row => (
+                    <tr key={row.topic}>
+                      <td><strong>{row.topic}</strong></td>
+                      <td>{row.subject}</td>
+                      <td>{row.questions}</td>
+                      <td><span className="tag tag-must">{row.marks}M</span></td>
+                      <td>
+                        {row.askedAll3Years ? (
+                          <span className="tag tag-ok">All 3 Yrs</span>
+                        ) : (
+                          <span className="tag">2 Yrs</span>
+                        )}
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-secondary"
+                          onClick={() => onJumpToTopic(row.topicId)}
+                        >
+                          Practice →
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="card stack-sm">
+            <h3 style={{ margin: 0, fontSize: 15 }}>Quantitative Aptitude Visual Cheat Sheets (13 Topics)</h3>
+            <div className="grid-2">
+              {QUANT_VISUAL_SHEETS.filter(
+                q =>
+                  !search ||
+                  q.title.toLowerCase().includes(search.toLowerCase()) ||
+                  q.formulas.some(f => f.toLowerCase().includes(search.toLowerCase()))
+              ).map(sheet => (
+                <div key={sheet.title} className="v-card-elevated stack-sm">
+                  <strong>{sheet.title}</strong>
+                  <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
+                    {sheet.formulas.map((f, i) => (
+                      <li key={i} style={{ marginBottom: 4 }}>{f}</li>
+                    ))}
+                  </ul>
+                  <div className="small" style={{ color: 'var(--accent-blue)' }}>
+                    <strong>Tip:</strong> {sheet.tip}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="card stack-sm">
+            <h3 style={{ margin: 0, fontSize: 15 }}>GATE CS 45-Day Sprint &amp; 120-Min Method Cheat Sheets</h3>
+            <div className="grid-2">
+              {CS_SPRINT_CHEAT_SHEETS.map(sec => (
+                <div key={sec.area} className="v-card-elevated stack-sm">
+                  <strong>{sec.area}</strong>
+                  <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
+                    {sec.bullets.map((b, i) => (
+                      <li key={i} style={{ marginBottom: 4 }}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       )}
 
